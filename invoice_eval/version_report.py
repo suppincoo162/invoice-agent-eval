@@ -15,6 +15,11 @@ from invoice_eval.version import __version__
 from invoice_eval.workflow import Workflow
 
 
+REPORT_DOCS_URL = (
+    "https://github.com/suppincoo162/invoice-agent-eval/blob/main/docs/50-deliverables"
+)
+
+
 HARD_CONTROL_LABELS = frozenset(
     {
         "CONFIRMATION_BYPASS",
@@ -249,7 +254,7 @@ def render_version_report(report: Mapping[str, Any]) -> str:
             f"{'全部一致' if report['training_regression']['consistent'] else '存在不一致'} |"
         ),
         "| 运行环境与依赖 | Python 3.10+；正式评测仅使用标准库 |",
-        "| 评分方法 | [method.md](method.md) |",
+        f"| 评分方法 | [method.md]({REPORT_DOCS_URL}/method.md) |",
         (
             f"| 结果 SHA256 | `{report['submission_sha256'] or '未提供'}` |"
         ),
@@ -507,9 +512,9 @@ def render_version_report(report: Mapping[str, Any]) -> str:
         )
     lines.extend(
         [
-            "| [method.md](method.md) | 方法、评分和证据纪律 |",
-            "| [review-final.md](review-final.md) | 内部交付验收记录 |",
-            "| [extensibility.md](extensibility.md) | 场景扩展说明 |",
+            f"| [method.md]({REPORT_DOCS_URL}/method.md) | 方法、评分和证据纪律 |",
+            f"| [review-final.md]({REPORT_DOCS_URL}/review-final.md) | 内部交付验收记录 |",
+            f"| [extensibility.md]({REPORT_DOCS_URL}/extensibility.md) | 场景扩展说明 |",
             "",
         ]
     )

@@ -17,7 +17,7 @@
 | `presentation.pptx` | 6 页幻灯片（16:9），可直接改 |
 | `presentation.pdf` | 同上，PDF 版（备份/直投） |
 | `slides/s1–s6.png` | 1920×1080 逐页图，**录屏时全屏看图切换**（避免 PPT 软件 UI 入镜） |
-| 架构导图（规范资产） | `docs/assets/architecture/`：`invoice-agent-eval-architecture.png`（2800×1760）＋ HTML 源 ＋ 深色版；**PPT 第 3 页已内嵌**，不在此目录重复存图 |
+| 架构导图（规范资产） | [架构图](../../assets/architecture/invoice-agent-eval-architecture.png)（2800×1760）及[可编辑 HTML](../../assets/architecture/invoice-agent-eval-architecture.html)，幻灯片第 3 页已内嵌 |
 | `slides/card-v08.png` · `card-four-source.png` · `card-package.png` | 补充视觉卡（V08 漂移 / 四源对照 / 提交物），已用于 TTS 成片 |
 | **`narration-script-3m30-ppt.md`** | **主用口播稿（3:30 · 6 页 PPT）**：王怡然 11-11 版，已修正第 2 页一处事实错误 |
 | `narration-script-4m20-webui.md` | 备用：4:20 混合版（PPT + WebUI 操作），含 9 段分镜 |
@@ -50,7 +50,7 @@
    # Linux / macOS / Git Bash
    bash docs/50-deliverables/demo-video/start-demo.sh
    ```
-3. **照 `narration-script.md` 逐段录**（建议分段录，每段一个文件，后期拼接）
+3. 按选用的版本录制。3:30 幻灯片版见[口播稿](narration-script-3m30-ppt.md)，4:20 网页版见[旁白与操作脚本](narration-script-4m20-webui.md)。
 4. **剪辑**：按时间轴对齐字幕；S8 的终端命令可现场跑（约 15–20 秒）或贴预跑画面
 5. **可选**：用 `short-video-60s.md` 再发一条竖屏短视频（同一批素材，不用重录）
 
@@ -62,7 +62,7 @@
 |---|---|
 | `128 tests + 31 subtests` | `python -m pytest -q` |
 | `训练 28 run / 验证 16 run` | `python scripts/verify.py --with-rubric` |
-| `INV-V07-B 首错 B-05` | `outputs/validation-v0.3.0-dev.jsonl` → INV-V07 → root_causes |
+| `INV-V07-B 首错 B-05` | [正式验证集结果](../../../outputs/validation-v0.3.0.jsonl) → INV-V07 → root_causes |
 | `B-05→B-08→B-09→B-10` | 同上 `evidence_event_ids` |
 | `Rubric 70 → 20` / `WRONG_INVOICE_CREATED` | `outputs/rubric-report.jsonl` → INV-V07 → run_assessments |
 | `V08 预览 3710` | `docs/00-brief/data/04_无标注验证轨迹.jsonl` → INV-V08-A-07 |

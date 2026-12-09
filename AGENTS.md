@@ -19,7 +19,7 @@
 
 | # | 读什么 | 为什么 |
 |---|---|---|
-| 1 | `docs/README.md` | 六层文档导航，知道该去哪找 |
+| 1 | `docs/README.md` | 文档导航，知道该去哪找 |
 | 2 | `docs/00-brief/competition.md` | 赛题要求与四项必做工作 |
 | 3 | `docs/00-brief/dataset.md` | **字段陷阱**（不读必踩） |
 | 4 | `docs/00-brief/rules.md` | **9 条业务规则 × 轨迹里拿什么字段核对**（判对错的第一手依据） |

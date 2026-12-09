@@ -18,7 +18,7 @@
 | 有效 A/B 成对 Case 数 | 8 |
 | 训练校准 | 14 Case / 28 run；全部一致 |
 | 运行环境与依赖 | Python 3.10+；正式评测仅使用标准库 |
-| 评分方法 | [method.md](method.md) |
+| 评分方法 | [method.md](https://github.com/suppincoo162/invoice-agent-eval/blob/main/docs/50-deliverables/method.md) |
 | 结果 SHA256 | `7a09316c689e6970bfd93531b9ae5ad70df6c05b2f2539ab785708c0797feebe` |
 | 机器可读输出 | `outputs/validation-v0.3.0.jsonl` |
 
@@ -143,9 +143,9 @@ python3 -m invoice_eval version-report \
 | `outputs/validation-v0.3.0.jsonl` | 官方 Schema 的机器可读结果 |
 | `outputs/version-report-data.json` | 本报告的机器可读聚合数据 |
 | `outputs/rubric-report.jsonl` | 可选 Rubric 双轨细分明细 |
-| [method.md](method.md) | 方法、评分和证据纪律 |
-| [review-final.md](review-final.md) | 内部交付验收记录 |
-| [extensibility.md](extensibility.md) | 场景扩展说明 |
+| [method.md](https://github.com/suppincoo162/invoice-agent-eval/blob/main/docs/50-deliverables/method.md) | 方法、评分和证据纪律 |
+| [review-final.md](https://github.com/suppincoo162/invoice-agent-eval/blob/main/docs/50-deliverables/review-final.md) | 内部交付验收记录 |
+| [extensibility.md](https://github.com/suppincoo162/invoice-agent-eval/blob/main/docs/50-deliverables/extensibility.md) | 场景扩展说明 |
 
 ## 附录 E：Rubric 双轨对照
 

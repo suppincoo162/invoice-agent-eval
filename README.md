@@ -1,13 +1,15 @@
 # AI 开票 Agent 离线轨迹评测器
 
 [![tests](https://github.com/suppincoo162/invoice-agent-eval/actions/workflows/tests.yml/badge.svg)](https://github.com/suppincoo162/invoice-agent-eval/actions/workflows/tests.yml)
-`Python ≥ 3.10` · `零第三方依赖` · `128 测试 / 2.65s` · `同一输入两次运行输出逐字节一致`
+`Python ≥ 3.10` · `零第三方依赖` · `同一输入两次运行输出逐字节一致`
 
 ![WebUI 评测台](docs/assets/webui-screenshot.png)
 
 云帐房 AI 技术创新大赛·赛题三
 参赛队伍：逐帧显影
 正式版本：`v0.3.0`
+
+[在线演示](https://suppincoo162.github.io/invoice-agent-eval/) · [文档导航](docs/README.md)
 
 ## 1. 项目解决什么问题
 
@@ -36,7 +38,7 @@
 - 不需要数据库、第三方 Python 包、模型 API 或网络；
 - LLM 盲审是可选扩展，不属于正式运行依赖。
 
-无需执行 `pip install`。
+正式评测直接运行。开发测试可使用 `pytest`，回归脚本也支持标准库 `unittest`。
 
 ## 4. 一键运行正式评测
 
@@ -87,10 +89,10 @@ python3 docs/00-brief/data/08_提交格式校验.py \
 ## 6. 一键回归
 
 ```bash
-python3 scripts/verify.py --with-rubric
+python3 scripts/verify.py --with-rubric --report outputs/verify-local.md
 ```
 
-该命令执行五个阶段：
+默认回归包含前四个阶段。加 `--with-rubric` 后执行完整五阶段：
 
 1. 单元、回归与集成测试；
 2. 训练集 14 Case / 28 run 与参考标注逐 run 对账；
@@ -102,14 +104,15 @@ python3 scripts/verify.py --with-rubric
 
 | 文件 | 说明 |
 |---|---|
-| `validation-submission.jsonl` | 正式机器可读结果 |
-| `method.md` | 完整方法说明 |
-| `docs/50-deliverables/version-report.md` | 按官方七节模板生成的版本评估报告 |
-| `docs/50-deliverables/four-way-report.md` | 确定性、人工、本地 LLM、云端 LLM 四源对照 |
-| `docs/50-deliverables/four-way-llm-analysis.md` | 事实、推断、未知三层分析附录 |
-| `outputs/rubric-report.jsonl` | 可选影响感知 Rubric 明细 |
-| `outputs/verify-report.md` | 五阶段回归报告 |
-| `outputs/webui/index.html` | 离线只读证据浏览器 |
+| [验证集提交结果](outputs/validation-v0.3.0.jsonl) | 正式机器可读结果 |
+| [方法说明](docs/50-deliverables/method.md) | 评测规则、评分和复现命令 |
+| [版本评估报告](docs/50-deliverables/version-report.md) | 按官方七节模板生成的报告 |
+| [四源对照](docs/50-deliverables/four-way-report.md) | 确定性、人工、本地与云端模型的独立判断 |
+| [模型分析附录](docs/50-deliverables/four-way-llm-analysis.md) | 事实、推断与未知 |
+| [影响感知评分明细](outputs/rubric-report.jsonl) | 可选 Rubric（评分量规）旁路 |
+| [五阶段回归报告](outputs/verify-report.md) | 正式版验收记录 |
+| [发布包](outputs/submission-package-v0.3.0/) | 源码归档、提交结果与校验清单 |
+| [静态网页入口](outputs/webui/index.html) | 离线只读证据浏览器 |
 
 ## 8. 打开离线 WebUI
 
@@ -159,16 +162,15 @@ python3 -m invoice_eval audit \
 
 真实 API Key 不应写入仓库、压缩包、报告或日志。模型输出只作为独立审计候选，程序会校验 Case、run、官方根因枚举、同一 run 的 `event_id` 和 `business_invoice_created` 事实；非法输出会被拒绝。
 
-## 10. 当前验证结果
+## 10. v0.3.0 发布验收
 
 | 项 | 结果 | 复现方式 |
 |---|---|---|
-| 单元 / 回归 / 集成测试 | **128 passed，2.65s** | `python3 scripts/verify.py` |
-| 训练集归因回归 | **14 Case / 28 run** 的布尔值、根因、首错、证据、版本方向与参考标注一致 | 同上，第 2 阶段 |
-| 验证集 + 官方校验 | **8 Case / 16 run** 通过组委会校验脚本（exit 0） | 同上，第 3 阶段 |
-| 确定性复跑 | 同一输入两次运行，**输出逐字节相同** | 同上，第 4 阶段 |
-| Rubric 双轨 | 14/28 与 8/16 两组数据上完成公式、封顶、方向不变量校验 | 同上，第 5 阶段（`--with-rubric`） |
-| 依赖 / 规模 | 0 个第三方依赖；评测器 6,935 行，测试 3,329 行 | — |
+| 单元 / 回归 / 集成测试 | **128 项通过** | 见第 6 节，第 1 阶段 |
+| 训练集归因回归 | **14 Case / 28 run** 的布尔值、根因、首错、证据、版本方向与参考标注一致 | 见第 6 节，第 2 阶段 |
+| 验证集 + 官方校验 | **8 Case / 16 run** 通过组委会校验脚本（exit 0） | 见第 6 节，第 3 阶段 |
+| 确定性复跑 | 同一输入两次运行，**输出逐字节相同** | 见第 6 节，第 4 阶段 |
+| Rubric 双轨 | 14/28 与 8/16 两组数据上完成公式、封顶、方向不变量校验 | 见第 6 节，第 5 阶段（`--with-rubric`） |
 
 验证集没有官方逐 run 标签，因此本项目不宣称验证集或隐藏集准确率。
 
@@ -183,9 +185,10 @@ python3 -m invoice_eval audit \
 ├── configs/                   # 流程拓扑变体
 ├── docs/00-brief/data/        # 官方只读数据包
 ├── docs/50-deliverables/      # 方法、版本报告和审计材料
-├── outputs/validation-v0.3.0.jsonl
-├── outputs/webui/
-└── method.md
+└── outputs/
+    ├── validation-v0.3.0.jsonl # 正式验证集结果
+    ├── manual-review/        # 复核记录与证据
+    └── webui/                # 离线网页和 GitHub Pages 发布内容
 ```
 
 ## 12. 评测边界与已知局限
@@ -206,7 +209,7 @@ python3 -m invoice_eval audit \
 - **未做统计显著性检验**：四源差异只做定性比较；
 - **LLM 只做旁路**：不参与正式判分，也不做多数投票。
 
-完整定义见 [method.md](method.md)。
+完整定义见 [方法说明](docs/50-deliverables/method.md)。
 
 ## 13. License
 

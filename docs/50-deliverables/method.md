@@ -158,27 +158,7 @@ quality_score = clamp(100 - Σ已证实 Agent 独立违规扣分, 0, 100)
 
 ## 十、复现
 
-依赖：Python 3.10+，仅使用标准库。仓库根目录执行：
-
-```bash
-python3 -m invoice_eval evaluate \
-  --cases docs/00-brief/data/04_无标注验证轨迹.jsonl \
-  --output outputs/validation.jsonl
-```
-
-官方格式校验：
-
-```bash
-python3 docs/00-brief/data/08_提交格式校验.py \
-  --cases docs/00-brief/data/04_无标注验证轨迹.jsonl \
-  --submission outputs/validation.jsonl
-```
-
-测试：
-
-```bash
-python3 -m unittest discover -s tests -v
-```
+正式评测和官方格式校验的命令见 [README](../../README.md#4-一键运行正式评测)。正式提交见 [v0.3.0 验证集结果](../../outputs/validation-v0.3.0.jsonl)。
 
 ## 十一、已知限制
 
@@ -221,9 +201,7 @@ python scripts/verify.py --report outputs/verify-report.md   # 指定报告路�
 | 3 | 验证集 + 官方校验 | 8 Case / 16 run 过 `08_提交格式校验.py`（exit 0） |
 | 4 | 确定性复跑 | 同一输入连跑两遍，输出**逐字节相同**（可复现性证据） |
 
-2026-11-08 实测：`4/4 阶段通过`；运行后自动生成 `outputs/verify-report.md`（22 个 Case 的
-「布尔结论 vs 质量分」对照表，含生成时间与代码版本）。⚠️ 该文件是**运行产物**，是否纳入
-版本控制取决于 `.gitignore` 中 `outputs/` 的设置——评审机器上跑一次 `scripts/verify.py` 即可复现。
+默认报告路径为 `outputs/verify-report.md`。使用 `--report outputs/verify-local.md` 可把本次结果另存，便于对照[正式验收报告](../../outputs/verify-report.md)。
 
 > ⚠️ **口径提示**：报告把「是否处理正确 / 是否生成发票」（布尔）与「`quality_score`」
 > （100 分起扣）**分两列**呈现。两者是不同口径，不可互相替代，也不应合并成单一"成功率"。

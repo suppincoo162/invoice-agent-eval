@@ -91,7 +91,7 @@
 
 修复：
 
-- [design-assessment-2026-11-08.md](design-assessment-2026-11-08.md) 顶部增加历史状态：
+- [实施前设计评估存档](https://github.com/suppincoo162/invoice-agent-eval/blob/08bc1cf9e2c388d360a0c861e3ecc22e8c63b60c/docs/50-deliverables/design-assessment-2026-11-08.md) 顶部增加历史状态：
   Rubric 已在后续实现，反事实仍未实现。
 
 ## 三、最终验证

@@ -13,7 +13,7 @@
 | 9 条业务规则 × 轨迹里能用什么字段核对 × 关联根因标签 | [`00-brief/rules.md`](../00-brief/rules.md) |
 | 官方答案长什么样：`03_` 标注分布 + `05_` 示范口径 | [`00-brief/labeled-reference.md`](../00-brief/labeled-reference.md) |
 | INV-T01 手工复现（A/B 逐事件 + 首错传播链，**与官方标注一致**） | [`00-brief/walkthrough-INV-T01.md`](../00-brief/walkthrough-INV-T01.md) |
-| 判定式模型（Jev）现状与可借鉴点（**不含决策**） | [`00-brief/research/jev-decision-models.md`](../00-brief/research/jev-decision-models.md) |
+| 判定式模型（Jev）现状与可借鉴点（**不含决策**） | [调研存档](https://github.com/suppincoo162/invoice-agent-eval/blob/9aa4191596d711eeb8dd7d9bca9bc65152330181/docs/00-brief/research/jev-decision-models.md) |
 
 ## 阶段 B0 · 判据固化 —— ✅ 已完成 2026-11-04
 
@@ -64,8 +64,8 @@
 | 交付件 | 状态 | 位置 |
 |---|---|---|
 | 可运行程序 | ✅ | `python -m invoice_eval evaluate --cases … --output …` |
-| 源代码 | ✅ | `invoice_eval/`（17 模块） |
-| **依赖说明** | ✅ | `README.md`「运行与环境（依赖说明）」——Python ≥3.10，**无第三方依赖** |
+| 源代码 | ✅ | [`invoice_eval/`](../../invoice_eval/) |
+| **依赖说明** | ✅ | [README 运行环境](../../README.md#3-运行环境) |
 | 方法说明 | ✅ | `docs/50-deliverables/method.md`（含 `quality_score` 构成） |
 | 版本评估报告 | ✅ | `docs/50-deliverables/version-report.md` |
 

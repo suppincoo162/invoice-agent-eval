@@ -54,7 +54,7 @@ kill "$(cat "${TMPDIR:-/tmp}/invoice-eval-demo-8000.pid")"
 | S6 · INV-V04 四方对照 | `http://127.0.0.1:8000/index.html#case=INV-V04&tab=sources` |
 | 附录 | `http://127.0.0.1:8000/appendices/`（报告/JSONL 原件） |
 
-> 页面顶栏显示 `v0.3.0-dev`、`8 Cases / 16 Runs`、`建议 investigate` 与生成时的 commit——
+> 页面顶栏显示 `v0.3.0`、`8 Cases / 16 Runs`、`建议 investigate` 与生成时的 commit——
 > 这就是"版本锚点"，录屏时让它始终在画面里。
 
 ## 安全/合规
